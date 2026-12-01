@@ -4,7 +4,7 @@
 
 Proyek ini berfokus pada pengembangan antarmuka dan pengaktifan navigasi empat pilar utama *Corporate Social Responsibility* (CSR) ParagonCorp (*Education*, *Health*, *Women Empowerment*, dan *Environment*) serta penyajian data dampak program secara transparan, interaktif, dan mudah diakses.
 
-> **Batasan Ruang Lingkup:** Proyek ini hanya mengerjakan laman khusus CSR ParagonCorp (halaman utama CSR, halaman kategori program, dan galeri dokumentasi) dan tidak mencakup tampilan utama maupun halaman korporat ParagonCorp lainnya.
+> **Batasan Ruang Lingkup** Proyek ini hanya mengerjakan laman khusus CSR ParagonCorp (halaman utama CSR, halaman kategori program, dan galeri dokumentasi) dan tidak mencakup tampilan utama maupun halaman korporat ParagonCorp lainnya.
 
 ---
 
@@ -44,13 +44,13 @@ Website ini dibangun dan diuji berdasarkan standar teknis berikut:
 
 Proyek UAS ini berangkat dari temuan kendala pada laman CSR sebelumnya (`paragon-innovation.com/csr`), di mana ikon pilar belum terhubung optimal dan tombol *Learn More* pada kategori *Education* mengarah ke `inspiringmovement.wardahbeauty.com/pilarpage/index/pilar-pendidikan` yang menghasilkan error `DNS_PROBE_FINISHED_NXDOMAIN`.
 
-Apabila ditemukan *bug*, tautan rusak (*broken link*), atau kendala tampilan responsif selama pengujian, silakan ajukan laporan melalui tab **Issues** pada repositori ini dengan mencantumkan ukuran *viewport* dan tangkapan layar atau melalui gruo diskusi grup wa.
+Apabila ditemukan *bug*, tautan rusak (*broken link*), atau kendala tampilan responsif selama pengujian, silakan ajukan laporan melalui tab **Issues** pada repositori ini dengan mencantumkan ukuran *viewport* dan tangkapan layar atau melalui grup diskusi grup wa.
 
 ---
 
 ## Community Code of Conduct
 
-Repositori ini dikelola sebagai ruang kolaborasi akademik **Kelompok 1 – Kelas MICE 3A** Politeknik Negeri Jakarta untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah Pemrograman. Seluruh anggota kelompok diharapkan menjaga etika kolaborasi, konsistensi penulisan kode, serta akurasi data yang bersumber dari publikasi resmi perusahaan.
+Repositori ini dikelola sebagai ruang kolaborasi akademik **Kelompok 1 Kelas MICE 3A** Politeknik Negeri Jakarta untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah Pemrograman. Seluruh anggota kelompok diharapkan menjaga etika kolaborasi, konsistensi penulisan kode, serta akurasi data yang bersumber dari publikasi resmi perusahaan.
 
 ---
 
@@ -69,4 +69,4 @@ Kontribusi pengembangan kode, penyusunan aset visual, serta pengujian fungsional
 
 ## License
 
-Proyek ini disusun dan dipublikasikan untuk keperluan tugas **Ujian Akhir Semester (UAS)** mata kuliah Pemrograman di Politeknik Negeri Jakarta. Seluruh identitas merek, logo, dan informasi program CSR yang dicantumkan merupakan hak milik **ParagonCorp** dan digunakan semata-mata untuk tujuan pembelajaran.
+Proyek ini disusun dan dipublikasikan untuk keperluan tugas **Ujian Akhir Semester (UAS)** mata kuliah Pemrograman Web Statis di Politeknik Negeri Jakarta. Seluruh identitas merek, logo, dan informasi program CSR yang dicantumkan merupakan hak milik **ParagonCorp** dan digunakan semata-mata untuk tujuan pembelajaran.
