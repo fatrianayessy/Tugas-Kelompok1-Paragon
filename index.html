@@ -1,196 +1,269 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paragon CSR – Prototype (HTML + JS, tanpa CSS)</title>
+<meta name="description" content="Paragon CSR: program pendidikan, kesehatan, pemberdayaan perempuan, dan lingkungan.">
+<title>Paragon CSR – Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-<header>
-  <nav aria-label="Navigasi utama">
-    <button type="button" data-go="home" aria-label="Paragon Logo – ke Home"><strong>▼ PARAGON CORP</strong></button>
-    <ul>
-      <li><button type="button" data-go="home" data-nav="home">Home</button></li>
-      <li><button type="button" data-go="home" data-anchor="overview" data-nav="overview">Overview</button></li>
-      <li><button type="button" data-go="category" data-nav="category">Category</button></li>
-      <li><button type="button" data-go="gallery" data-nav="gallery">Photos Gallery</button></li>
-      <li><button type="button" data-go="home" data-anchor="report" data-nav="report">Report</button></li>
-      <li><button type="button" data-go="contact" data-nav="contact">Contact Us</button></li>
-      <li><button type="button" id="searchBtn" aria-label="Cari">🔍</button></li>
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+<!-- ========== NAVIGATION BAR ========== -->
+<header class="site-header">
+  <nav class="nav container" aria-label="Navigasi utama">
+    <button type="button" class="nav__logo" data-go="home" aria-label="Paragon Logo – ke Home"><strong>▼ PARAGON CORP</strong></button>
+    <button type="button" class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Buka menu">☰</button>
+    <ul class="nav__list" id="navList">
+      <li><button type="button" class="nav__link" data-go="home" data-nav="home">Home</button></li>
+      <li><button type="button" class="nav__link" data-go="home" data-anchor="overview" data-nav="overview">Overview</button></li>
+      <li><button type="button" class="nav__link" data-go="category" data-nav="category">Category</button></li>
+      <li><button type="button" class="nav__link" data-go="gallery" data-nav="gallery">Photos Gallery</button></li>
+      <li><button type="button" class="nav__link" data-go="home" data-anchor="report" data-nav="report">Report</button></li>
+      <li><button type="button" class="nav__link" data-go="contact" data-nav="contact">Contact Us</button></li>
+      <li><button type="button" class="nav__link nav__search" id="searchBtn" aria-label="Cari"><img src="assets/icons/icon-search.png" alt="" width="22" height="22"></button></li>
     </ul>
   </nav>
-  <div id="searchbox" hidden>
-    <label for="q">Cari program:</label>
-    <input id="q" type="search" placeholder="Ketik lalu tekan Enter">
+  <div class="searchbox" id="searchbox" hidden>
+    <div class="container searchbox__inner">
+      <label for="q">Cari program:</label>
+      <input id="q" type="search" placeholder="Ketik lalu tekan Enter">
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 
+<!-- ========== HOME ========== -->
 <div id="p-home" data-page>
 
-
-  <section id="overview">
-    <h2>About Us</h2>
-    <button type="button" data-info="Logo ParagonCorp|Logo perusahaan. Klik logo pada navigasi untuk kembali ke Home.">
-      <strong>PARAGON</strong><br>TECHNOLOGY AND INNOVATION
-    </button>
-    <p>PT Paragon Technology and Innovation (ParagonCorp) adalah perusahaan manufaktur kosmetik dan produk perawatan diri terbesar di Indonesia, dengan merek populer seperti Wardah, Make Over, Emina, Kahf, Biodef, Wonderly, Instaperfect, dan Crystallure.</p>
-
-    <h3>Our Goals</h3>
-    <ul>
-      <li>Sampai 2027 | Mempertegas dampak program dengan peningkatan cakupan awardee beasiswa</li>
-      <li>Sampai 2030 | Pengurangan jejak sampah industri ke TPA dan optimalisasi eco-design packaging</li>
-    </ul>
-
-    <h3>Our Achievement</h3>
-    <ul>
-      <li><button type="button" data-info="Jumlah Penerima Manfaat|150K+ penerima manfaat program CSR. (Data contoh – ganti dengan data resmi perusahaan dan cantumkan periode.)"><strong>150K+</strong> Penerima Manfaat</button></li>
-      <li><button type="button" data-info="Wilayah Terjangkau|34 provinsi di Indonesia. (Data contoh.)"><strong>34</strong> Wilayah Terjangkau</button></li>
-      <li><button type="button" data-info="Jumlah Program|500+ program telah dilaksanakan. (Data contoh.)"><strong>500+</strong> Jumlah Program</button></li>
-      <li><button type="button" data-info="Perempuan Diberdayakan|10K+ perempuan diberdayakan. (Data contoh.)"><strong>10K+</strong> Perempuan Diberdayakan</button></li>
-    </ul>
+  <section class="hero" aria-label="Banner utama">
+    <img class="hero__img" src="assets/images/hero-paragon-corp.jpg" alt="Instalasi pameran ParagonCorp di dalam ruangan berkubah dengan logo ParagonCorp di dinding" width="960" height="640">
+    <h1 class="hero__title">We Live in Earth<br>We Protect the Earth</h1>
   </section>
 
-  <section id="cat">
-    <h2>CSR CATEGORY</h2>
-    <p>Klik pada setiap pilar untuk melihat detail program</p>
-    <div id="catCards"></div>
+  <section id="overview" class="section section--sky">
+    <div class="container">
+      <div class="about">
+        <div class="about__logo"><img src="assets/images/logo-paragon-corp.png" alt="Logo Paragon Corp" width="1000" height="139"></div>
+        <div class="about__text">
+          <h2 class="section__title section__title--left">About Us</h2>
+          <p>PT Paragon Technology and Innovation (ParagonCorp) adalah perusahaan manufaktur kosmetik dan produk perawatan diri terbesar di Indonesia, dengan merek populer seperti Wardah, Make Over, Emina, Kahf, Biodef, Wonderly, Instaperfect, dan Crystallure.</p>
+        </div>
+      </div>
+
+      <div class="goals">
+        <h3 class="block-title">Our Goals</h3>
+        <ul class="goals__list">
+          <li>Sampai 2027 | Mempertegas dampak program dengan peningkatan cakupan awardee beasiswa</li>
+          <li>Sampai 2030 | Pengurangan jejak sampah industri ke TPA dan optimalisasi eco-design packaging</li>
+        </ul>
+      </div>
+
+      <div class="achievement">
+        <h3 class="block-title">Our Achievement</h3>
+        <ul class="stats">
+          <li class="stat"><strong>150K+</strong><span>Penerima Manfaat</span></li>
+          <li class="stat"><strong>34</strong><span>Wilayah Terjangkau</span></li>
+          <li class="stat"><strong>500+</strong><span>Jumlah Program</span></li>
+          <li class="stat"><strong>10K+</strong><span>Perempuan Diberdayakan</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>BEST PROGRAM</h2>
-    <p>Program unggulan dari setiap kategori</p>
-    <div id="bestCards"></div>
+  <section id="cat" class="section">
+    <div class="container">
+      <h2 class="section__title">CSR CATEGORY</h2>
+      <p class="section__lead">Klik pada setiap pilar untuk melihat detail program</p>
+      <div id="catCards" class="cards cards--pillars"></div>
+    </div>
   </section>
 
+  <section class="section section--tint">
+    <div class="container">
+      <h2 class="section__title">BEST PROGRAM</h2>
+      <p class="section__lead">Program unggulan dari setiap kategori</p>
+      <div id="bestCards" class="cards cards--4"></div>
+    </div>
+  </section>
 
-  <section id="report">
-    <h2>CSR ANNUAL REPORT</h2>
-    <p>Unduh laporan keberlanjutan kami</p>
-    <div id="reports"></div>
+  <section class="section section--sky">
+    <div class="container">
+      <h2 class="section__title">PHOTOS GALLERY</h2>
+      <p class="section__lead">Dokumentasi kegiatan CSR</p>
+      <div id="homeGal" class="gallery-grid"></div>
+      <p class="section__action"><button type="button" class="btn" data-go="gallery">Lihat Semua Foto</button></p>
+    </div>
+  </section>
+
+  <section id="report" class="section">
+    <div class="container">
+      <h2 class="section__title">CSR ANNUAL REPORT</h2>
+      <p class="section__lead">Unduh laporan keberlanjutan kami</p>
+      <div id="reports" class="report-grid"></div>
+    </div>
   </section>
 </div>
 
+<!-- ========== CATEGORY ========== -->
 <div id="p-category" data-page hidden>
-  <p>Beranda › Category › <span id="crumbCat">Education</span></p>
-  <h1 id="catTitle">CSR IN EDUCATION</h1>
-  <p>Investasi terbaik untuk masa depan Indonesia</p>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb">Beranda › Category › <span id="crumbCat">Education</span></p>
+      <h1 id="catTitle">CSR IN EDUCATION</h1>
+      <p class="page-hero__lead">Investasi terbaik untuk masa depan Indonesia</p>
+      <div role="tablist" id="tabs" class="tabs" aria-label="Kategori CSR"></div>
+    </div>
+  </section>
 
-  <div role="tablist" id="tabs" aria-label="Kategori CSR"></div>
+  <div class="section">
+    <div class="container">
+      <section id="feat" class="feature" aria-label="Program utama"></section>
+    </div>
+  </div>
 
-  <section id="feat" aria-label="Program utama"></section>
-
-  <section>
-    <h2>Daftar Program</h2>
-    <label for="yearSel">Tahun Pelaksanaan:</label>
-    <select id="yearSel"></select>
-    <label for="progQ">Cari program:</label>
-    <input id="progQ" type="search" placeholder="Cari program…">
-    <div id="progList"></div>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="list-head">
+        <h2>Daftar Program</h2>
+        <div class="filters">
+          <label class="sr-only" for="yearSel">Tahun Pelaksanaan:</label>
+          <select id="yearSel"></select>
+          <label class="sr-only" for="progQ">Cari program:</label>
+          <input id="progQ" type="search" placeholder="Cari program…">
+        </div>
+      </div>
+      <div id="progList" class="cards cards--4"></div>
+    </div>
   </section>
 </div>
-  <p>Dokumentasi integritas dan kebijakan nyata di lapangan</p>
-  <div id="galChips"></div>
-  <h2>Semua Foto</h2>
-  <label for="galYear">Tahun:</label>
-  <select id="galYear"></select>
-  <label for="galQ">Cari foto:</label>
-  <input id="galQ" type="search" placeholder="Cari foto…">
-  <div id="galGrid"></div>
-  <div id="pager"></div>
+
+<!-- ========== PHOTOS GALLERY ========== -->
+<div id="p-gallery" data-page hidden>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Galeri Foto Program CSR</h1>
+      <p class="page-hero__lead">Dokumentasi integritas dan kebijakan nyata di lapangan</p>
+      <div id="galChips" class="chips-filter"></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="list-head">
+        <h2>Semua Foto</h2>
+        <div class="filters">
+          <label class="sr-only" for="galYear">Tahun:</label>
+          <select id="galYear"></select>
+          <label class="sr-only" for="galQ">Cari foto:</label>
+          <input id="galQ" type="search" placeholder="Cari foto…">
+        </div>
+      </div>
+      <div id="galGrid" class="gallery-grid"></div>
+      <div id="pager" class="pager"></div>
+    </div>
+  </section>
 </div>
 
+<!-- ========== CONTACT US ========== -->
 <div id="p-contact" data-page hidden>
-  <p>Beranda › Contact Us</p>
-  <h1>Contact Us</h1>
-  <p>Kami siap membantu dan menjawab pertanyaan Anda</p>
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb">Beranda › Contact Us</p>
+      <h1>Contact Us</h1>
+      <p class="page-hero__lead">Kami siap membantu dan menjawab pertanyaan Anda</p>
+    </div>
+  </section>
 
-  <ul>
-    <li><button type="button" data-info="Email|csr@paragon-innovation.com (simulasi membuka aplikasi email).">✉️ Email: csr@paragon-innovation.com</button></li>
-    <li><button type="button" data-info="Phone Number|+62 21 1234 5678 (contoh). Pada perangkat mobile akan memulai panggilan.">📞 Phone Number: +62 21 1234 5678</button></li>
-    <li><button type="button" data-info="Fax|+62 21 1234 5679 (contoh).">📠 Fax: +62 21 1234 5679</button></li>
-    <li><button type="button" data-info="Alamat|Jl. Swadaya IV No. 7, Jakarta Timur (contoh).">📍 Alamat: Jl. Swadaya IV No. 7, Jakarta Timur</button></li>
-  </ul>
+  <section class="section section--tint section--compact">
+    <div class="container">
+      <ul class="contact-cards">
+        <li class="contact-card"><span class="contact-card__icon" aria-hidden="true"><img src="assets/icons/icon-email.png" alt="" width="30" height="30"></span><strong>Email</strong><span>csr@paragon-innovation.com</span></li>
+        <li class="contact-card"><span class="contact-card__icon" aria-hidden="true"><img src="assets/icons/icon-phone.png" alt="" width="30" height="30"></span><strong>Phone Number</strong><span>+62 21 1234 5678</span></li>
+        <li class="contact-card"><span class="contact-card__icon" aria-hidden="true"><img src="assets/icons/icon-fax.png" alt="" width="30" height="30"></span><strong>Fax</strong><span>+62 21 1234 5679</span></li>
+        <li class="contact-card"><span class="contact-card__icon" aria-hidden="true"><img src="assets/icons/icon-address.png" alt="" width="30" height="30"></span><strong>Alamat</strong><span>Jl. Swadaya IV No. 7, Jakarta Timur</span></li>
+      </ul>
+    </div>
+  </section>
 
+  <section class="section">
+    <div class="container contact-grid">
+      <form id="form" class="form" novalidate>
+        <h2>Kirim Pesan</h2>
+        <p class="form__intro">Isi formulir di bawah ini dan tim kami akan menghubungi Anda dalam 1–2 hari kerja.</p>
+        <div class="form-row">
+          <p><label for="n1">Nama Depan</label><input id="n1" required></p>
+          <p><label for="n2">Nama Belakang</label><input id="n2"></p>
+        </div>
+        <p><label for="em">Email</label><input id="em" type="email" placeholder="nama@email.com" required></p>
+        <p><label for="ph">No. Telepon</label><input id="ph" type="tel" placeholder="+62"></p>
+        <p><label for="tp">Topik</label>
+          <select id="tp"><option>Pilih topik pertanyaan…</option><option>Kemitraan</option><option>Beasiswa</option><option>Media</option><option>Lainnya</option></select></p>
+        <p><label for="ms">Pesan</label><textarea id="ms" rows="5" placeholder="Tulis pesan Anda"></textarea></p>
+        <p><button type="submit" class="btn btn--block">Kirim Pesan</button></p>
+      </form>
 
-  <form id="form" novalidate>
-    <h2>Kirim Pesan</h2>
-    <p><label for="n1">Nama Depan</label><br><input id="n1" required></p>
-    <p><label for="n2">Nama Belakang</label><br><input id="n2"></p>
-    <p><label for="em">Email</label><br><input id="em" type="email" placeholder="nama@email.com" required></p>
-    <p><label for="ph">No. Telepon</label><br><input id="ph" type="tel" placeholder="+62"></p>
-    <p><label for="tp">Topik</label><br>
-      <select id="tp"><option>Pilih topik pertanyaan…</option><option>Kemitraan</option><option>Beasiswa</option><option>Media</option><option>Lainnya</option></select></p>
-    <p><label for="ms">Pesan</label><br><textarea id="ms" rows="4" cols="40" placeholder="Tulis pesan Anda"></textarea></p>
-    <p><button type="submit">Kirim Pesan</button></p>
-  </form>
-
-  <section>
-    <h2>Lokasi Kantor</h2>
-    <button type="button" data-info="Lokasi Kantor|Peta interaktif (simulasi). Pada versi final tampilkan embed peta.">🌐 Lihat Peta</button>
-    <p>PT Paragon Technology and Innovation<br>Jl. Swadaya IV No. 7, Jakarta Timur 13430</p>
-    <button type="button" data-info="Instagram|Membuka akun Instagram Paragon (simulasi).">Instagram</button>
-    <button type="button" data-info="LinkedIn|Membuka LinkedIn Paragon (simulasi).">LinkedIn</button>
-    <button type="button" data-info="YouTube|Membuka kanal YouTube Paragon (simulasi).">YouTube</button>
+      <section class="location">
+        <h2>Lokasi Kantor</h2>
+        <a class="map-box" href="https://maps.app.goo.gl/rCKSfr7vNi39Khe5A" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🌐</span><strong>Lihat Peta</strong><span class="sr-only">(buka Google Maps di tab baru)</span></a>
+        <p class="location__address"><strong>PT Paragon Technology and Innovation</strong><br>Jl. Swadaya IV No. 7, Jakarta Timur 13430</p>
+        <div class="social">
+          <a class="btn btn--sm btn--outline" href="https://www.instagram.com/paragoncorp/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (tab baru)</span></a>
+          <a class="btn btn--sm btn--outline" href="https://www.linkedin.com/company/paragoncorp/posts/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (tab baru)</span></a>
+          <a class="btn btn--sm btn--outline" href="https://www.youtube.com/@paragoncorp" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (tab baru)</span></a>
+        </div>
+      </section>
+    </div>
   </section>
 </div>
 
 </main>
 
-<footer>
-  <section>
-    <h4>▼ PARAGON CORP</h4>
-    <p>PT Paragon Technology and Innovation<br>
-      Email: csr@paragon-innovation.com<br>
-      Phone: +62 21 1234 5678<br>
-      Fax: +62 21 1234 5679<br>
-      Alamat: Jl. Swadaya IV No. 7, Jakarta Timur</p>
-  </section>
-  <nav aria-label="Kategori footer"><h4>Category</h4><ul id="fCat"></ul></nav>
-  <nav aria-label="Tautan footer">
-    <h4>Tautan</h4>
-    <ul>
-      <li><button type="button" data-go="home" data-anchor="report">Laporan Tahunan</button></li>
-      <li><button type="button" data-go="gallery">Photos Gallery</button></li>
-      <li><button type="button" data-go="contact">Hubungi Kami</button></li>
-    </ul>
-  </nav>
-  <nav aria-label="Media sosial">
-    <h4>Ikuti Kami</h4>
-    <ul>
-      <li><button type="button" data-info="Instagram|Membuka Instagram (simulasi).">Instagram</button></li>
-      <li><button type="button" data-info="LinkedIn|Membuka LinkedIn (simulasi).">LinkedIn</button></li>
-      <li><button type="button" data-info="YouTube|Membuka YouTube (simulasi).">YouTube</button></li>
-    </ul>
-  </nav>
-  <p>Copyright Paragon 2026 All Right Reserved</p>
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <section class="footer__brand">
+      <h4 class="footer__logo">▼ PARAGON CORP</h4>
+      <p>PT Paragon Technology and Innovation<br>
+        Email: csr@paragon-innovation.com<br>
+        Phone: +62 21 1234 5678<br>
+        Fax: +62 21 1234 5679<br>
+        Alamat: Jl. Swadaya IV No. 7, Jakarta Timur</p>
+    </section>
+    <nav aria-label="Kategori footer"><h4>Category</h4><ul id="fCat"></ul></nav>
+    <nav aria-label="Tautan footer">
+      <h4>Tautan</h4>
+      <ul>
+        <li><button type="button" class="footer__link" data-go="home" data-anchor="report">Laporan Tahunan</button></li>
+        <li><button type="button" class="footer__link" data-go="gallery">Photos Gallery</button></li>
+        <li><button type="button" class="footer__link" data-go="contact">Hubungi Kami</button></li>
+      </ul>
+    </nav>
+    <nav aria-label="Media sosial">
+      <h4>Ikuti Kami</h4>
+      <ul>
+        <li><a class="footer__link" href="https://www.instagram.com/paragoncorp/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (tab baru)</span></a></li>
+        <li><a class="footer__link" href="https://www.linkedin.com/company/paragoncorp/posts/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (tab baru)</span></a></li>
+        <li><a class="footer__link" href="https://www.youtube.com/@paragoncorp" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (tab baru)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container"><p class="footer__copy">Copyright Paragon 2026 All Right Reserved</p></div>
 </footer>
 
-<dialog id="modal" aria-labelledby="mt">
+<!-- MODAL -->
+<dialog id="modal" class="modal" aria-labelledby="mt">
   <h3 id="mt"></h3>
   <img id="mi" alt="" width="400" hidden>
   <p id="mp"></p>
-  <form method="dialog"><button>Tutup</button></form>
+  <form method="dialog"><button class="btn">Tutup</button></form>
 </dialog>
 
-<script>
-const CATS={
- edu:{n:"Education",t:"Pendidikan",ic:"📖",d:"Kami peduli dengan akses pendidikan. Inilah komitmen kami terhadap pendidikan di Indonesia.",
-  p:[["Paragon Scholarship Program","Beasiswa penuh bagi mahasiswa berprestasi disertai pelatihan kepemimpinan.",2025,"Mahasiswa"],["Inspiring Lecturer Program","Peningkatan kapasitas dosen melalui coaching dan proyek kolaboratif.",2026,"Dosen"],["Novo Club Batch 4","Pengembangan kepemimpinan dan kesiapan karier mahasiswa.",2026,"Mahasiswa"],["Wardah Inspiring Teacher","Pengembangan kompetensi guru melalui pelatihan dan inovasi pembelajaran.",2025,"Guru"]]},
- health:{n:"Health",t:"Kesehatan",ic:"❤️",d:"Kami peduli dengan kesehatan. Inilah komitmen kami terhadap kesehatan masyarakat.",
-  p:[["Paragon Health Initiative","Pemeriksaan kesehatan dan edukasi bagi masyarakat.",2025,"Masyarakat"],["Posyandu Paragon","Dukungan layanan kesehatan ibu dan anak.",2024,"Ibu & anak"],["Edukasi Kesehatan Remaja","Penyuluhan kesehatan di sekolah.",2026,"Pelajar"],["Bantuan Alat Kesehatan","Donasi alat kesehatan untuk fasilitas daerah.",2024,"Puskesmas"]]},
- women:{n:"Woman Empowerment",t:"Pemberdayaan Perempuan",ic:"👩",d:"Kami peduli dengan perempuan. Inilah komitmen kami untuk pemberdayaan perempuan.",
-  p:[["Womenpreneur Paragon","Pelatihan keterampilan dan pengembangan usaha perempuan.",2025,"Perempuan pelaku usaha"],["Wardah Beauty Class","Pelatihan keterampilan kecantikan.",2024,"Perempuan muda"],["Literasi Keuangan Perempuan","Edukasi pengelolaan keuangan usaha.",2026,"Ibu rumah tangga"],["Kelas Digital Marketing","Pelatihan pemasaran digital.",2025,"UMKM perempuan"]]},
- env:{n:"Environment",t:"Lingkungan",ic:"🌱",d:"Kami peduli dengan lingkungan. Inilah komitmen kami terhadap lingkungan yang bersih dan lestari.",
-  p:[["Mangrove Plantation & Clean Water","Penanaman mangrove dan bersih-bersih pantai.",2025,"Masyarakat pesisir"],["Akademi Bank Sampah","Pelatihan pengolahan sampah menjadi produk bermanfaat.",2024,"Anggota bank sampah"],["Glow & Green","Kampanye pengumpulan kemasan kosmetik untuk didaur ulang.",2026,"Konsumen"],["Paragon Empties Station","Fasilitas pengumpulan kemasan kosong.",2026,"Konsumen"]]}
-};
-
-</script>
-    
+<script src="js/script.js"></script>
 </body>
 </html>
