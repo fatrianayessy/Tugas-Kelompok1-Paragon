@@ -1,0 +1,104 @@
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  padding: .8rem 1.5rem;
+  border: 2px solid var(--blue);
+  border-radius: var(--radius-sm);
+  transition: background-color .15s, color .15s, box-shadow .15s;
+}
+.btn:hover { background: var(--navy); border-color: var(--navy); }
+.btn--outline { background: var(--white); color: var(--blue); }
+.btn--outline:hover { background: var(--sky); color: var(--navy); border-color: var(--blue); }
+.btn--sm { padding: .5rem 1rem; font-size: .9375rem; }
+.btn--block { display: block; width: 100%; }
+
+/* Text-style action, e.g. "Selengkapnya ->" */
+.link-btn {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: .25rem 0;
+}
+.link-btn:hover { color: var(--navy); }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--navy);
+  color: var(--white);
+}
+.nav {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  min-height: var(--header-h);
+}
+.nav__logo {
+  font-family: var(--head);
+  font-size: 1.25rem;
+  letter-spacing: .02em;
+  color: var(--white);
+  padding: .5rem 0;
+}
+.nav__toggle {
+  color: var(--white);
+  font-size: 1.5rem; line-height: 1;
+  padding: .5rem .75rem;
+  border-radius: var(--radius-sm);
+}
+.nav__toggle:hover { background: rgba(255, 255, 255, .12); }
+
+.nav__list { display: none; width: 100%; padding-bottom: .75rem; }
+.nav__list.is-open { display: block; }
+
+.nav__link {
+  display: block; width: 100%;
+  color: var(--white);
+  font-weight: 700;
+  padding: .75rem .5rem;
+  border-radius: var(--radius-sm);
+}
+.nav__link:hover { background: rgba(255, 255, 255, .12); }
+.nav__link[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--white); }
+.site-header :focus-visible,
+.site-footer :focus-visible { outline-color: var(--white); }
+
+/* Ikon pencarian aslinya biru; di atas navbar navy dibuat putih agar terbaca */
+.nav__search { display: flex; align-items: center; }
+.nav__search img { width: 22px; height: 22px; filter: brightness(0) invert(1); }
+
+.searchbox { background: var(--sky); color: var(--ink); }
+.searchbox__inner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+  padding-block: .75rem;
+}
+.searchbox label { font-weight: 700; color: var(--navy); }
+.searchbox input { flex: 1 1 14rem; }
+
+/* ---------- Home: hero ---------- */
+.hero {
+  position: relative;
+  min-height: 260px;
+  height: clamp(260px, 42vw, 480px);
+  overflow: hidden;
+  background: var(--navy);
+}
+.hero__img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.hero::after {            /* darkened photo so white serif title stays readable */
+  content: ""; position: absolute; inset: 0;
+  background: rgba(12, 40, 70, .66);
+}
+.hero__title {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.25rem;
+  color: var(--white);
+  text-align: center;
+  font-size: 2rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+}
