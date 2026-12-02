@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+
+=======
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-block;
@@ -335,7 +338,7 @@
 }
 .map-box span { font-size: 2.5rem; line-height: 1; }
 .map-box { text-decoration: none; }
-.map-box:hover { background: #4fa0e6; }
+.map-box:hover { background: #C4DDF3; }
 .location__address { font-size: .9375rem; color: var(--muted); }
 .location__address strong { color: var(--ink); }
 .social { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
@@ -372,3 +375,49 @@
 .modal img { width: 100%; border-radius: var(--radius-sm); margin-bottom: .75rem; }
 .modal p { margin-bottom: 1.25rem; }
 .modal form { text-align: right; }
+
+/* ==========================================================================
+   Tablet: 768px and up
+   ========================================================================== */
+   @media (min-width: 768px) {
+  .hero__title { font-size: 2.75rem; }
+
+  .cards--pillars, .cards--4 { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .report-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .form-row { grid-template-columns: 1fr 1fr; }
+  .footer__grid { grid-template-columns: repeat(2, 1fr); }
+
+  .about { grid-template-columns: 300px 1fr; gap: 2rem; }
+  .goals, .achievement { grid-template-columns: 300px 1fr; gap: 2rem; }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+
+  .list-head .filters { width: auto; flex-wrap: nowrap; }
+  .filters select, .filters input { flex: 0 0 13rem; width: 13rem; }
+  .tabs { justify-content: center; }
+
+}
+
+/* ==========================================================================
+   Desktop: 1024px and up
+   ========================================================================== */
+   @media (min-width: 1024px) {
+  /* Navigation becomes a single row */
+  .nav__toggle { display: none; }
+  .nav__list { display: flex; width: auto; padding-bottom: 0; gap: .25rem; }
+  .nav__link { width: auto; padding: .5rem .9rem; }
+
+  .cards--pillars, .cards--4 { grid-template-columns: repeat(4, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+  .report-grid { grid-template-columns: repeat(3, 1fr); }
+  .contact-cards { grid-template-columns: repeat(4, 1fr); }
+
+  .feature { grid-template-columns: 2fr 3fr; gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1.6fr 1fr; gap: 3.5rem; }
+  .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar, .btn, .pillar:hover { transition: none; transform: none; }
+}
