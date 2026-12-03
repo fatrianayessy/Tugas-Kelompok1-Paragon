@@ -46,3 +46,16 @@ function go(page,anchor){
  if(el)el.scrollIntoView();else window.scrollTo(0,0);
 }
 function openCat(k){curCat=k;go("category")}
+
+/* ========== MODAL (native <dialog>) ========== */
+function info(title,text,src){
+ $("#mt").textContent=title;$("#mp").textContent=text;
+ const i=$("#mi");
+ if(src){i.src=src;i.alt=title;i.hidden=false}else{i.hidden=true}
+ $("#modal").showModal();
+}
+
+/* ========== RENDER: CSR CATEGORY (Home) + Footer Category ========== */
+$("#catCards").innerHTML=KEYS.map(k=>{const c=CATS[k];
+ return`<button type="button" class="pillar" data-cat="${k}" aria-label="Buka kategori ${c.n}"><span class="pillar__icon" aria-hidden="true"><img src="${c.ic}" alt="" width="36" height="36"></span><strong class="pillar__title">${c.t}</strong><span class="pillar__text">${c.d}</span><em class="pillar__cta">Klik untuk detail →</em></button>`}).join("");
+$("#fCat").innerHTML=KEYS.map(k=>`<li><button type="button" class="footer__link" data-cat="${k}">${CATS[k].n}</button></li>`).join("");
