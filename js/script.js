@@ -135,3 +135,8 @@ $("#form").onsubmit=e=>{
  info("Pesan terkirim","Terima kasih, "+$("#n1").value+". Tim CSR akan membalas dalam 1–3 hari kerja.");
  e.target.reset();
 };
+/* ========== MENU MOBILE ========== */
+$("#navToggle").onclick=e=>{const o=$("#navList").classList.toggle("is-open");e.currentTarget.setAttribute("aria-expanded",o)};
+
+/* ========== INISIALISASI ========== */
+go("home");
