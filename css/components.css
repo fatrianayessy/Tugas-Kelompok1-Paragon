@@ -419,3 +419,4 @@
 @media (prefers-reduced-motion: reduce) {
   .pillar, .btn, .pillar:hover { transition: none; transform: none; }
 }
+ 

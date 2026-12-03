@@ -113,3 +113,25 @@ function renderProg(){
 }
 $("#yearSel").onchange=renderProg;
 $("#progQ").oninput=renderProg;
+
+/* ========== EVENT DELEGATION (menu, ikon, gambar, tombol) ========== */
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-go],[data-cat],[data-info]");if(!t)return;
+ if(t.dataset.cat)return openCat(t.dataset.cat);
+ if(t.dataset.go)return go(t.dataset.go,t.dataset.anchor);
+ const [a,b]=t.dataset.info.split("|");
+ info(a,b,t.dataset.src||(t.tagName==="IMG"?t.src:null));
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("img[data-info]"))e.target.click()});
+
+/* ========== PENCARIAN NAVBAR ========== */
+$("#searchBtn").onclick=()=>{const s=$("#searchbox");s.hidden=!s.hidden;if(!s.hidden)$("#q").focus()};
+$("#q").onkeydown=e=>{if(e.key==="Enter"){curCat="edu";go("category");$("#progQ").value=e.target.value;renderProg()}};
+
+/* ========== FORM KONTAK ========== */
+$("#form").onsubmit=e=>{
+ e.preventDefault();
+ if(!$("#n1").value||!$("#em").value||!$("#em").validity.valid)return info("Form belum lengkap","Isi Nama Depan dan Email yang valid.");
+ info("Pesan terkirim","Terima kasih, "+$("#n1").value+". Tim CSR akan membalas dalam 1–3 hari kerja.");
+ e.target.reset();
+};
