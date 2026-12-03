@@ -59,3 +59,32 @@ function info(title,text,src){
 $("#catCards").innerHTML=KEYS.map(k=>{const c=CATS[k];
  return`<button type="button" class="pillar" data-cat="${k}" aria-label="Buka kategori ${c.n}"><span class="pillar__icon" aria-hidden="true"><img src="${c.ic}" alt="" width="36" height="36"></span><strong class="pillar__title">${c.t}</strong><span class="pillar__text">${c.d}</span><em class="pillar__cta">Klik untuk detail →</em></button>`}).join("");
 $("#fCat").innerHTML=KEYS.map(k=>`<li><button type="button" class="footer__link" data-cat="${k}">${CATS[k].n}</button></li>`).join("");
+
+/* ========== RENDER: BEST PROGRAM ========== */
+$("#bestCards").innerHTML=KEYS.map(k=>{const c=CATS[k],p=c.p[0];
+ return`<article class="card"><img class="card__img" src="${ph(p[0])}" alt="${esc(p[0])}" width="260" data-info="${esc(p[0])}|${esc(p[1])}" data-src="${ph(p[0])}"><div class="card__body"><p><span class="badge">${c.t}</span></p><h3 class="card__title">${esc(p[0])}</h3><p class="card__text">${esc(p[1])}</p><button type="button" class="link-btn" data-cat="${k}">Selengkapnya →</button></div></article>`}).join("");
+
+/* ========== RENDER: PHOTOS GALLERY (ringkasan Home & halaman Gallery) ========== */
+const PH=[];KEYS.forEach(k=>CATS[k].p.forEach((p,i)=>PH.push({k,t:p[0],y:p[2],s:k+i})));
+const figure=f=>`<figure class="photo"><img class="photo__img" src="${ph(f.t)}" alt="${esc(f.t)}" width="220" loading="lazy" tabindex="0" data-info="${esc(f.t)}|${CATS[f.k].t} • ${f.y}. Dokumentasi kegiatan." data-src="${ph(f.t)}"><figcaption class="photo__cap">${esc(f.t)}</figcaption></figure>`;
+$("#homeGal").innerHTML=KEYS.map(k=>figure(PH.find(f=>f.k===k))).join("");
+
+let galCat="all",galPage=1;const PER=8;
+function renderGal(){
+ const q=$("#galQ").value.toLowerCase(),y=$("#galYear").value;
+ const list=PH.filter(f=>(galCat==="all"||f.k===galCat)&&(y==="all"||String(f.y)===y)&&f.t.toLowerCase().includes(q));
+ const pages=Math.max(1,Math.ceil(list.length/PER));galPage=Math.min(galPage,pages);
+ $("#galGrid").innerHTML=list.slice((galPage-1)*PER,galPage*PER).map(figure).join("")||"<p>Foto tidak ditemukan.</p>";
+ let h=`<button type="button" ${galPage==1?"disabled":""} data-pg="${galPage-1}">‹ Sebelumnya</button> `;
+ for(let i=1;i<=pages;i++)h+=`<button type="button" data-pg="${i}" ${i==galPage?'aria-current="page"':""}>${i}</button> `;
+ $("#pager").innerHTML=h+`<button type="button" ${galPage==pages?"disabled":""} data-pg="${galPage+1}">Berikutnya ›</button>`;
+}
+function renderChips(){
+ $("#galChips").innerHTML=[["all","Semua"],...KEYS.map(k=>[k,CATS[k].t])].map(([k,n])=>`<button type="button" class="chip-btn" data-gc="${k}" aria-pressed="${k===galCat}">${n}</button>`).join("");
+}
+$("#galYear").innerHTML='<option value="all">Semua tahun</option>'+[2024,2025,2026].map(y=>`<option>${y}</option>`).join("");
+$("#galChips").onclick=e=>{const b=e.target.closest("[data-gc]");if(!b)return;galCat=b.dataset.gc;galPage=1;renderChips();renderGal()};
+$("#pager").onclick=e=>{const b=e.target.closest("[data-pg]");if(b&&!b.disabled){galPage=+b.dataset.pg;renderGal()}};
+$("#galQ").oninput=()=>{galPage=1;renderGal()};
+$("#galYear").onchange=()=>{galPage=1;renderGal()};
+renderChips();renderGal();
