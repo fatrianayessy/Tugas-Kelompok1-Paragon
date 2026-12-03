@@ -88,3 +88,28 @@ $("#pager").onclick=e=>{const b=e.target.closest("[data-pg]");if(b&&!b.disabled)
 $("#galQ").oninput=()=>{galPage=1;renderGal()};
 $("#galYear").onchange=()=>{galPage=1;renderGal()};
 renderChips();renderGal();
+
+/* ========== RENDER: ANNUAL REPORT CSR ========== */
+$("#reports").innerHTML=[[2025,"4.9 MB"],[2024,"4.5 MB"],[2023,"4.1 MB"],[2022,"5.2 MB"],[2021,"4.2 MB"],[2020,"7.8 MB"]].map(([y,s])=>
+ `<article class="report-card"><h3>Sustainability Report ${y}</h3><p>Ukuran data: ${s} (PDF)</p><div class="report-card__actions"><button type="button" class="btn btn--sm btn--outline" data-info="Download Indonesian Version|Mengunduh Sustainability Report ${y} (PDF, ${s}) versi Indonesia.">Indonesia ↓</button><button type="button" class="btn btn--sm btn--outline" data-info="Download English Version|Mengunduh Sustainability Report ${y} (PDF, ${s}) versi English.">English ↓</button></div></article>`).join("");
+
+/* ========== MENU CATEGORY: tab, program utama, daftar program ========== */
+function renderCat(){
+ const c=CATS[curCat];
+ $("#crumbCat").textContent=c.n;
+ $("#catTitle").textContent="CSR IN "+c.n.toUpperCase();
+ $("#tabs").innerHTML=KEYS.map(k=>`<button type="button" class="tab" role="tab" aria-selected="${k===curCat}" data-cat="${k}">${CATS[k].t}</button>`).join("");
+ const p=c.p[0];
+ $("#feat").innerHTML=`<img class="feature__img" src="${ph(p[0])}" alt="${esc(p[0])}" width="360" tabindex="0" data-info="${esc(p[0])}|Dokumentasi program (${p[2]})." data-src="${ph(p[0])}"><div class="feature__body"><p><span class="badge">${c.t}</span></p><h2>${esc(p[0])}</h2><p>${esc(p[1])}</p><ul class="feature__stats"><li><strong>150K+</strong><span>Penerima Manfaat</span></li><li><strong>34</strong><span>Provinsi</span></li><li><strong>${p[2]}</strong><span>Tahun Mulai</span></li></ul><button type="button" class="btn btn--block" data-info="Unduh Publikasi Terkait|Mengunduh publikasi ${esc(p[0])}.">Unduh Publikasi Terkait</button></div>`;
+ const ys=[...new Set(c.p.map(x=>x[2]))].sort();
+ $("#yearSel").innerHTML='<option value="all">Semua tahun</option>'+ys.map(y=>`<option>${y}</option>`).join("");
+ $("#progQ").value="";
+ renderProg();
+}
+function renderProg(){
+ const c=CATS[curCat],y=$("#yearSel").value,q=$("#progQ").value.toLowerCase();
+ $("#progList").innerHTML=c.p.filter(p=>(y==="all"||String(p[2])===y)&&p[0].toLowerCase().includes(q)).map((p,i)=>
+  `<article class="card"><img class="card__img" src="${ph(p[0])}" alt="${esc(p[0])}" width="260" tabindex="0" data-info="${esc(p[0])}|${esc(p[1])}" data-src="${ph(p[0])}"><div class="card__body"><h3 class="card__title">${esc(p[0])}</h3><p class="chips"><span class="chip">Tahun ${p[2]}</span><span class="chip chip--alt">Target: ${esc(p[3])}</span></p><p class="card__text">${esc(p[1])}</p><button type="button" class="link-btn" data-info="Publikasi Program|Membuka publikasi terkait ${esc(p[0])}.">Publikasi Program ini →</button></div></article>`).join("")||"<p>Program tidak ditemukan.</p>";
+}
+$("#yearSel").onchange=renderProg;
+$("#progQ").oninput=renderProg;
